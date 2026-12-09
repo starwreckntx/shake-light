@@ -2,3 +2,8 @@
 build/
 app/build/
 local.properties
+# Play upload key and its passwords: never commit
+keystore.properties
+*.jks
+*.keystore
+*.aab
