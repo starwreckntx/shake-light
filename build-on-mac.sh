@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds ShakeLight.apk on a Mac. Run from this folder:  ./build-on-mac.sh
 # Installs (via Homebrew, only if missing): Temurin JDK 17 and Android command-line tools,
-# then the Android 35 platform + build tools. All free. Nothing is uploaded anywhere.
+# then the Android 36 platform + build tools. All free. Nothing is uploaded anywhere.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -16,7 +16,7 @@ brew list --cask android-commandlinetools >/dev/null 2>&1 || brew install --cask
 export ANDROID_HOME="$(brew --prefix)/share/android-commandlinetools"
 
 yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses >/dev/null || true
-sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 echo "sdk.dir=$ANDROID_HOME" > local.properties
 
 chmod +x gradlew

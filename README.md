@@ -6,7 +6,7 @@ the screen off through a foreground service (persistent notification with **Togg
 
 - Native Kotlin, framework APIs only (no AndroidX, no third-party libraries).
 - No INTERNET permission, no analytics, no ads. Torch via `CameraManager.setTorchMode` (no camera permission needed).
-- minSdk 26 (Android 8), targetSdk 35. Sensitivity: Gentle 2.6g / Normal 3.2g / Firm 3.8g per shake, 3 shakes inside 1.5 s (shakes at least 0.25 s apart), 1.5 s cooldown. Tune in `ShakeDetector.kt` (companion constants) and `Prefs.kt`.
+- minSdk 26 (Android 8), targetSdk 36 (Android 16, Google Play's minimum for new apps since Aug 31, 2026). Sensitivity: Gentle 2.6g / Normal 3.2g / Firm 3.8g per shake, 3 shakes inside 1.5 s (shakes at least 0.25 s apart), 1.5 s cooldown. Tune in `ShakeDetector.kt` (companion constants) and `Prefs.kt`.
 - Sideload builds (`build-on-mac.sh`) use the debug key. Play builds (`build-play-bundle.sh`) use your upload key from `keystore.properties`; with no such file, release falls back to the debug key.
 
 ## Build (Mac, one command)

@@ -15,7 +15,7 @@ export JAVA_HOME="$(/usr/libexec/java_home -v 17+)"
 brew list --cask android-commandlinetools >/dev/null 2>&1 || brew install --cask android-commandlinetools
 export ANDROID_HOME="$(brew --prefix)/share/android-commandlinetools"
 yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses >/dev/null || true
-sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 echo "sdk.dir=$ANDROID_HOME" > local.properties
 
 chmod +x gradlew

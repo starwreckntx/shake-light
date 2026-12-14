@@ -3,6 +3,7 @@ name: Build APK
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -24,12 +25,17 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
+      # Compile check for the Play bundle. CI has no upload key, so this bundle is
+      # debug-signed and is NOT the one to upload; build-play-bundle.sh on the Mac makes that.
+      - name: Check the Play bundle builds
+        run: ./gradlew --no-daemon bundleRelease
       - uses: actions/upload-artifact@v4
         with:
           name: ShakeLight-debug
           path: app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
       - name: Publish APK to the "latest" release (one-tap phone download)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
