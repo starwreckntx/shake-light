@@ -11,10 +11,12 @@ import android.os.Bundle
 import android.os.PowerManager
 import android.provider.Settings
 import android.view.Gravity
+import android.view.WindowInsets
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.RadioGroup
+import android.widget.ScrollView
 import android.widget.TextView
 
 /** One screen, built in code (no layout XML, no AndroidX). */
@@ -96,7 +98,19 @@ class MainActivity : Activity() {
             setPadding(0, pad / 2, 0, 0)
         })
 
-        setContentView(root)
+        // Android 16 (targetSdk 36) always draws apps edge to edge, so keep the content
+        // clear of the status bar, camera cutout and navigation bar.
+        val scroll = ScrollView(this).apply { addView(root) }
+        if (Build.VERSION.SDK_INT >= 30) {
+            scroll.setOnApplyWindowInsetsListener { v, insets ->
+                val bars = insets.getInsets(
+                    WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()
+                )
+                v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+                insets
+            }
+        }
+        setContentView(scroll)
 
         if (torch.cameraId == null) {
             status.text = "This phone reports no flashlight."

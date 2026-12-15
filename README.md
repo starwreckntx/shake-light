@@ -6,8 +6,8 @@ the screen off through a foreground service (persistent notification with **Togg
 
 - Native Kotlin, framework APIs only (no AndroidX, no third-party libraries).
 - No INTERNET permission, no analytics, no ads. Torch via `CameraManager.setTorchMode` (no camera permission needed).
-- minSdk 26 (Android 8), targetSdk 35. Sensitivity: Gentle 2.6g / Normal 3.2g / Firm 3.8g per shake, 3 shakes inside 1.5 s (shakes at least 0.25 s apart), 1.5 s cooldown. Tune in `ShakeDetector.kt` (companion constants) and `Prefs.kt`.
-- Signed with the local Android debug key (sideload only, not for the Play Store).
+- minSdk 26 (Android 8), targetSdk 36 (Android 16, Google Play's minimum for new apps since Aug 31, 2026). Sensitivity: Gentle 2.6g / Normal 3.2g / Firm 3.8g per shake, 3 shakes inside 1.5 s (shakes at least 0.25 s apart), 1.5 s cooldown. Tune in `ShakeDetector.kt` (companion constants) and `Prefs.kt`.
+- Sideload builds (`build-on-mac.sh`) use the debug key. Play builds (`build-play-bundle.sh`) use your upload key from `keystore.properties`; with no such file, release falls back to the debug key.
 
 ## Build (Mac, one command)
 
@@ -17,6 +17,15 @@ the screen off through a foreground service (persistent notification with **Togg
 
 Output: `ShakeLight.apk` in this folder. Needs Homebrew; the script adds JDK 17 and the Android SDK if missing.
 Alternative: open the folder in Android Studio, then Build > Build App Bundle(s) / APK(s) > Build APK(s).
+
+## Play Store bundle (Mac)
+
+```
+./make-upload-key.sh      # once: creates upload-key.jks + keystore.properties (gitignored). Back both up offline.
+./build-play-bundle.sh    # builds ShakeLight.aab, refuses to finish if it is debug-signed
+```
+
+Upload `ShakeLight.aab` in Play Console under Testing > Internal testing. Never commit the keystore or its password.
 
 ## Install on the Galaxy
 
